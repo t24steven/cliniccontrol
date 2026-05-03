@@ -1,0 +1,63 @@
+# ===========================
+# Archivos sensibles / secretos
+# ===========================
+.env
+.env.local
+.env.production
+.env.staging
+*.env
+# Excepción: el archivo de ejemplo SÍ se sube (no tiene secretos reales)
+!.env.example
+appsettings.Local.json
+appsettings.Production.json
+
+# Archivos con credenciales de BD (scripts SQL con datos reales)
+DBCC.txt
+DBCC - Copy.txt
+
+# ===========================
+# .NET / C#
+# ===========================
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+*.DotSettings.user
+project.lock.json
+project.fragment.lock.json
+artifacts/
+**/Properties/launchSettings.json
+
+# ===========================
+# PHP
+# ===========================
+vendor/
+composer.lock
+
+# ===========================
+# Node / JS
+# ===========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+dist/
+.cache/
+
+# ===========================
+# OS
+# ===========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===========================
+# IDEs
+# ===========================
+.vscode/
+.idea/
+*.swp
+*.swo

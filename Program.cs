@@ -2,7 +2,12 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-var connectionString = "Server=localhost;Database=clinic_control;Uid=root;Pwd=megacrobat;";
+// Conexión a MySQL — los valores se leen de variables de entorno o appsettings
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? $"Server={Environment.GetEnvironmentVariable("DB_SERVER") ?? "localhost"};" +
+       $"Database={Environment.GetEnvironmentVariable("DB_NAME") ?? "clinic_control"};" +
+       $"Uid={Environment.GetEnvironmentVariable("DB_USER") ?? "root"};" +
+       $"Pwd={Environment.GetEnvironmentVariable("DB_PASSWORD") ?? ""};";
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseMySql(connectionString, new MySqlServerVersion(new Version(8, 0, 30))));
 
