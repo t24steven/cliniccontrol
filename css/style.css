@@ -1,0 +1,619 @@
+:root{
+  --accent: #E8F3F8;
+  --brand-dark: #0078A0;
+  --brand-light: #C6E4F2;
+  --brand-gray-dark: #4A5568;
+  --brand-gray-light: #A0AEC0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", Bold 700, sans-;
+}
+
+body {
+  background: linear-gradient(135deg, var(--brand-dark), var(--brand-light));
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding-top: 20px; /* ensure top spacing so fixed image doesn't collide with content */
+  padding-left: 20px; /* ensure left spacing for fixed image */
+}
+
+h1 {
+  font-size: 60px;
+  margin-bottom: 50px;
+  margin-top: 50px;
+}
+
+.login-box h1 {
+  color: var(--brand-light);
+  text-align: center;
+  margin-bottom: 10px;
+}
+.subtitle {
+  text-align: center;
+  color: #555;
+  margin-bottom: 25px;
+}
+.login-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.input-group {
+  margin-bottom: 20px;
+  width: 300px;
+}
+form {
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+button{
+  margin-top: 20px;
+}
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #333;
+}
+input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  transition: 0.3s;
+}
+input:focus {
+  border-color: #1e88e5;
+  box-shadow: 0 0 4px rgba(30, 136, 229, 0.3);
+}
+.btn {
+  display: inline-block;
+  width: 100%;
+  text-align: center;
+  background-color: var(--accent);
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+  text-decoration: none;
+}
+.btn:hover {
+  background-color: var(--brand-gray-light);
+}
+.links {
+  text-decoration: none;
+  text-align: center;
+  margin-top: 15px;
+}
+.links a {
+  display: block;
+  color: var(--brand-gray-dark);
+  text-decoration: none;
+  font-size: 0.9em;
+  margin: 5px 0;
+  transition: 0.2s;
+}
+select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.3s;
+    font-family: "Poppins", sans-serif;
+    background-color: white;
+    cursor: pointer;
+}
+
+select:focus {
+    border-color: #1e88e5;
+    box-shadow: 0 0 4px rgba(30, 136, 229, 0.3);
+}
+
+
+
+
+
+
+.topbar {
+  background: #1e88e5;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+}
+.logout-btn {
+  background: #fff;
+  color: #1e88e5;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+.dashboard {
+  display: flex;
+  height: calc(100vh - 60px);
+}
+.sidebar {
+  width: 220px;
+  background: #f2f5f9;
+  padding: 20px;
+}
+.sidebar ul {
+  list-style: none;
+}
+.sidebar ul li {
+  margin-bottom: 15px;
+}
+.sidebar a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+}
+.sidebar a.active {
+  color: #1e88e5;
+  font-weight: bold;
+}
+.content {
+  flex: 1;
+  padding: 30px;
+}
+.appointment-card {
+  background: #e3f2fd;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 15px;
+}
+
+.photo {
+  display: block;
+  width: 140px;
+  height: 140px;
+  max-width: none;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border: 2px solid var(--accent);
+  border-radius: 10%;
+  margin: 0;
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 20;
+}
+
+/* On the index page we want the photo above the login box instead of fixed top-left */
+.index-page .photo {
+  position: static;
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 12px auto; /* center and add spacing below */
+  z-index: auto;
+}
+
+/* Styles specific to dashboard-patient page only */
+.dashboard-patient .container {
+  max-width: 1100px;
+  margin: 20px auto;
+  background: #f8fbfd;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(2, 36, 71, 0.12);
+  overflow: hidden;
+}
+
+.dashboard-patient .topbar {
+  background: linear-gradient(90deg, #1976d2, #42a5f5);
+  padding: 12px 20px;
+  color: white;
+}
+
+.dashboard-patient nav ul {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.dashboard-patient nav a {
+  color: rgba(255,255,255,0.95);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.dashboard-patient nav a:hover,
+.dashboard-patient nav a.active {
+  background: rgba(255,255,255,0.12);
+}
+
+.dashboard-patient .dashboard {
+  display: flex;
+  gap: 24px;
+  padding: 24px;
+  background: transparent;
+}
+
+.dashboard-patient .sidebar {
+  width: 300px;
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 6px 18px rgba(2, 36, 71, 0.06);
+}
+
+.dashboard-patient .patient-info {
+  text-align: center;
+}
+
+.dashboard-patient .patient-photo {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin: 0 auto 12px auto;
+  border: 3px solid var(--accent);
+  object-fit: cover;
+  display: block;
+}
+
+.dashboard-patient .edit-btn {
+  margin-top: 12px;
+  padding: 8px 12px;
+  border: none;
+  background: var(--accent);
+  color: white;
+  border-radius: 8px;
+}
+
+.dashboard-patient .content {
+  flex: 1;
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 6px 18px rgba(2, 36, 71, 0.06);
+}
+
+.dashboard-patient .appointments {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.dashboard-patient .appointment-card {
+  background: linear-gradient(180deg,#ffffff,#f1fbff);
+  padding: 14px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(2,36,71,0.04);
+}
+
+.dashboard-patient .new-appointment {
+  padding: 10px 16px;
+  background: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 8px;
+}
+
+.dashboard-patient footer {
+  padding: 12px 20px;
+  background: transparent;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.dashboard-patient .help-icon {
+  border: none;
+  background: #1976d2;
+  color: white;
+}
+
+@media (max-width: 800px) {
+  .dashboard-patient .dashboard { flex-direction: column; }
+  .dashboard-patient .sidebar { width: 100%; }
+}
+
+/* Topbar improvements for dashboard-patient */
+.dashboard-patient .topbar {
+  padding: 0;
+}
+.dashboard-patient .topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+}
+.dashboard-patient .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dashboard-patient .top-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 2px solid rgba(255,255,255,0.18);
+}
+.dashboard-patient .brand-title {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.dashboard-patient .top-nav {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+}
+.dashboard-patient .top-nav ul {
+  display: flex;
+  gap: 18px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+  flex-wrap: nowrap; /* prevent items from stacking vertically */
+  overflow-x: auto; /* allow horizontal scroll on very small screens */
+}
+.dashboard-patient .top-nav ul li { display: inline-block; }
+.dashboard-patient .top-nav a {
+  color: rgba(255,255,255,0.95);
+  text-decoration: none;
+  padding: 8px 6px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  position: relative;
+  display: inline-block;
+}
+.dashboard-patient .top-nav a:hover { color: #fff; }
+
+.dashboard-patient .top-nav a { white-space: nowrap; }
+
+/* Active indicator underline */
+.dashboard-patient .top-nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: -8px;
+  height: 3px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 3px;
+}
+.dashboard-patient .user-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dashboard-patient .logout-btn {
+  background: transparent;
+  color: white;
+  border: 1px solid rgba(255,255,255,0.18);
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Responsive: collapse nav into smaller spacing */
+@media (max-width: 720px) {
+  .dashboard-patient .top-nav ul { gap: 8px; }
+  .dashboard-patient .brand-title { display: none; }
+}
+
+/* Info button fixed to bottom-left for pages like register/login */
+.info-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.info-button:hover {
+  transform: translateY(-3px);
+  background: #005f7a;
+}
+.info-button:focus-visible {
+  outline: 3px solid rgba(30,136,229,0.25);
+  outline-offset: 3px;
+}
+
+
+
+
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to bottom, #75b8f6, #ffffff);
+  min-height: 100vh;
+}
+
+/* Encabezado*/
+h1 {
+  font-weight: bold;
+  margin-bottom: 20px;
+  text-align: center;
+  color: #004a9f;
+}
+
+/*Contenedor principal */
+.container {
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+/*Barra de título*/
+.title-bar {
+  background-color: #004a9f;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  font-weight: bold;
+  text-align: center;
+}
+
+
+.header {
+  display: flex;
+  align-items: center;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+
+
+/*Nav bar*/
+.tab {
+  cursor: pointer;
+  text-align: center;
+  background-color: #ffffff;
+  border: none;
+  border-left: 1px solid #d1d1d1;
+  font-weight: bold;
+  color: #004a9f;
+  transition: background-color 0.3s, color 0.3s;
+  height: 50px;
+}
+
+.tab:hover {
+  background-color: #e8e8e8;
+  color: #002d6b;
+}
+
+/*Contenido principal*/
+.content {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.content h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #004a9f;
+}
+
+/*Formulario*/
+.form-body {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.form-left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 200px;
+}
+
+label {
+  color: #004a9f;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+select, input[type=date], textarea {
+  width: 180px;
+  padding: 8px;
+  font-size: 14px;
+  background-color: white;
+  border: 1px solid #aac4e6;
+  border-radius: 8px;
+  color: #004a9f;
+}
+
+select:focus, input[type=date]:focus, textarea:focus {
+  outline: none;
+  border-color: #0066cc;
+  box-shadow: 0 0 5px rgba(0,102,204,0.3);
+}
+
+/*Razon*/
+.form-right {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.label-textarea {
+  margin-bottom: 5px;
+  color: #004a9f;
+}
+
+textarea {
+  width: 100%;
+  height: 200px;
+  resize: none;
+  padding: 10px;
+}
+
+/*Botón*/
+.send-button-container {
+  margin-top: 20px;
+  text-align: center;
+}
+
+button {
+  padding: 10px 25px;
+  font-size: 14px;
+  cursor: pointer;
+  background-color: #004a9f;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #0066cc;
+}
+
+/*Icono de ayuda*/
+.info-icon {
+  position: relative;
+  background-color: #004a9f;
+  color: white;
+  border-radius: 50%;
+  width: 25px;
+  height: 25px;
+  font-weight: bold;
+  text-align: center;
+  line-height: 25px;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  float: right;
+  margin-top: -15px;
+  user-select: none;
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinic Control | Login</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div>
+    <img class="photo" src="img/CCIMG.jpeg" alt="Clinic Control logo" />
+  </div>
+  <section class="login-container">
+    <div class="login-box">
+      <h1>Log In</h1>
+      <form id="loginForm">
+        <div class="input-group">
+          <input type="email" id="email" name="email" placeholder="Email" required>
+        </div>
+        <div class="input-group">
+          <input type="password" id="password" name="password" placeholder="Password" required>
+        </div>
+        <button type="submit" class="btn">Login</button>
+      </form>
+      <div class="links">
+        <a href="forgot-password.html">Forgot your password?</a>
+        <a href="register.html">Don't have an account? Sign up</a>
+      </div>
+      <div id="message"></div>
+    </div>
+  </section>
+  <button class="info-button" title="info" aria-label="info">?</button>
+  <script src="js/login.js"></script>
+</body>
+</html>

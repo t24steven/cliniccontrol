@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Schedule Appointment</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+   <div>
+    <img class="photo" src="img/CCIMG.jpeg" alt="Clinic Control logo"/>
+  </div>
+  <div class="*" role="main" aria-label="Schedule appointment">
+    <div class="header" role="banner">
+      <nav class="tabs" aria-label="Main navigation tabs">
+        <button class="tab" type="button">Profile</button>
+        <button class="tab" type="button">Schedule Appointment</button>
+        <button class="tab" type="button">View History</button>
+        <button class="tab" type="button">Payment &amp; Invoices</button>
+        <button class="tab" type="button">Notifications</button>
+        <button class="tab" type="button">Support</button>
+      </nav>
+    </div>
+    <div class="content" aria-label="Schedule appointment content">
+      <h2>Schedule appointment</h2>
+      <form id="appointment-form" aria-describedby="desc-textarea-label">
+        <div class="form-body">
+          <div class="form-left">
+            <label for="doctor-select">Select Doctor</label>
+            <select id="doctor-select" name="doctor">
+              <option>All the doctors</option>
+              <option>Dr. Miguel</option>
+            </select>
+            <label for="speciality-select">Select Specialty</label>
+            <select id="speciality-select" name="specialty">
+              <option>All Speciality</option>
+              <option>Cardiology</option>
+            </select>
+            <label for="date-input">Date</label>
+            <input type="date" id="date-input" name="date" aria-label="Select Date"/>
+            <label for="hour-select">Select hour</label>
+            <select id="hour-select" name="hour">
+              <option value="" disabled selected>Select hour</option>
+              <option>08:00 AM</option>
+            </select>
+          </div>
+          <div class="form-right">
+            <label id="desc-textarea-label" class="label-textarea" for="reason-textarea">
+              Describe the reason for your appointment
+            </label>
+            <textarea id="reason-textarea" name="reason" aria-describedby="desc-textarea-label" placeholder="Describe the reason for your appointment"></textarea>
+          </div>
+        </div>
+        <div class="send-button-container">
+          <button type="submit">Send</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <button class="info-button" title="info" aria-label="info">?</button>
+  <script src="index.js"></script>
+</body>
+</html>
